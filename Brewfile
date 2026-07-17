@@ -1,0 +1,12 @@
+brew "stow"
+brew "tmux"
+brew "neovim"
+brew "ripgrep"
+brew "fd"
+brew "fzf"
+brew "zoxide"
+brew "jq"
+brew "yq"
+brew "lazygit"
+
+cask "ghostty"
