@@ -30,3 +30,12 @@ esac
 [[ -f "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"
 
 true
+# Added by dbt Fusion extension (ensure dbt binary dir on PATH)
+if [[ ":$PATH:" != *":$HOME/.local/bin:"* ]]; then
+  export PATH="$HOME/.local/bin:$PATH"
+fi
+# Added by dbt Fusion extension
+alias dbtf="$HOME/.local/bin/dbt"
+
+# opencode
+export PATH="$HOME/.opencode/bin:$PATH"
