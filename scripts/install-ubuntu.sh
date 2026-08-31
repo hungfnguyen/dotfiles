@@ -42,8 +42,5 @@ fi
 echo
 echo "lazygit is not installed by this script because Ubuntu package availability varies."
 echo "Install it from https://github.com/jesseduffield/lazygit when needed."
-echo
-echo "Next:"
-echo "  cd $DOTFILES_DIR"
-echo "  stow --target=\"\$HOME\" zsh tmux nvim git"
-echo "  chsh -s \"$(command -v zsh)\""
+
+"$DOTFILES_DIR/scripts/deploy-dotfiles.sh" zsh tmux nvim git

@@ -18,8 +18,6 @@ else
   git -C "$ZINIT_HOME" pull --ff-only
 fi
 
-echo
-echo "Next:"
-echo "  cd $DOTFILES_DIR"
-echo "  stow --target=\"\$HOME\" ghostty zsh tmux nvim git"
-echo "  restart Ghostty"
+"$DOTFILES_DIR/scripts/deploy-dotfiles.sh" ghostty zsh tmux nvim git
+
+echo "Restart Ghostty to apply its configuration."

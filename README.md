@@ -6,21 +6,23 @@ Ghostty -> zsh -> tmux -> Neovim
 
 ## Install
 
-macOS:
+Run one command on macOS or Ubuntu/Debian:
 
 ```sh
-./scripts/install-macos.sh
-stow --target="$HOME" ghostty zsh tmux nvim git
+./scripts/install.sh
 ```
 
-Ubuntu/Debian:
+The installer:
 
-```sh
-./scripts/install-ubuntu.sh
-stow --target="$HOME" zsh tmux nvim git
-```
+- installs the required packages
+- backs up conflicting files to `/tmp/dotfiles-backup-<timestamp>.*`
+- deploys the dotfiles with GNU Stow
+- sets zsh as the default login shell
 
-Restart terminal after `stow`.
+Open a new terminal after installation. `/tmp` may be cleared after a reboot, so
+move the printed backup directory elsewhere if it needs to be kept long-term.
+When a backup is created, the installer also prints the commands needed to remove
+the dotfile links and restore the previous files.
 
 ## Tools
 
@@ -48,4 +50,4 @@ Tmux prefix: `Ctrl-a`
 ## Notes
 
 - Local overrides: `~/.zshrc.local`, `~/.gitconfig.local`
-- If `stow` conflicts, back up the existing file first.
+- Re-running `./scripts/install.sh` is safe; existing dotfile symlinks are reused.
